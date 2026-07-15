@@ -9,6 +9,11 @@ export const generateStudyPlan = async (
   return res.data;
 };
 
+export const getStudyPlanById = async (id: string): Promise<StudyPlan> => {
+  const res = await api.get<StudyPlan>(`/studyplan/${id}`);
+  return res.data;
+};
+
 export const getStudyPlans = async (): Promise<StudyPlan[]> => {
   const res = await api.get<StudyPlan[]>('/studyplan');
   return res.data;

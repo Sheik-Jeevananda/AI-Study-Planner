@@ -9,7 +9,16 @@ export const uploadSyllabus = async (title: string, file: File): Promise<Syllabu
   const res = await api.post('/syllabus/upload', formData, {
     headers: { 'Content-Type': 'multipart/form-data' },
   });
-  return res.data.syllabus;
+
+  const uploaded = res.data.syllabus as Partial<Syllabus> & { id?: string };
+
+  return {
+    _id: uploaded._id ?? uploaded.id ?? '',
+    title: uploaded.title ?? '',
+    fileName: uploaded.fileName ?? '',
+    preview: uploaded.preview,
+    createdAt: uploaded.createdAt ?? new Date().toISOString(),
+  };
 };
 
 export const getSyllabuses = async (): Promise<Syllabus[]> => {

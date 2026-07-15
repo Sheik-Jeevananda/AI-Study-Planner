@@ -40,6 +40,7 @@ router.post(
       res.status(201).json({
         message: 'Syllabus uploaded successfully',
         syllabus: {
+          _id: syllabus._id,
           id: syllabus._id,
           title: syllabus.title,
           fileName: syllabus.fileName,
