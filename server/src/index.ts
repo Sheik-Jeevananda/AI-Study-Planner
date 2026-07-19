@@ -25,7 +25,7 @@ app.get("/", (req,res)=>{
 })
 
 const URL = process.env.MONGO_URI as string;
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 if (!URL) {
   throw new Error('MONGO_URI is not defined in .env');
